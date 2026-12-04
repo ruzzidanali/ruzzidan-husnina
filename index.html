@@ -22,6 +22,15 @@ p{line-height:1.65;font-size:16px}
 .scene{transform:scale(var(--zoom));transform-origin:50% 52%;opacity:var(--house);will-change:transform}
 .scene svg,.slot{position:absolute;inset:0;width:100%;height:100%}
 .slot{object-fit:cover;display:none}
+.rig{display:none;position:absolute;left:50%;top:50%;width:max(100%,calc(100svh * var(--ar,.462)));aspect-ratio:var(--ar,.462);transform:translate(-50%,-50%)}
+.rig img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.rig .dimg{display:none;transform:scaleX(calc(1 - var(--door)*.92))}
+.garden.real{background:linear-gradient(#e9efe0,#b9c9a6 62%,#7d9768)}
+.garden.real svg.g{display:none}
+.tree{display:none;position:absolute;left:-12%;bottom:0;height:60%;width:auto;max-width:75%}
+.cover .logo{display:none;width:84px;height:84px;object-fit:contain;margin-bottom:10px}
+.close .logo2{display:none;width:96px;height:96px;object-fit:contain;margin:14px auto 0}
+.pt.img{background:url(art/petal.png) center/contain no-repeat;border-radius:0;opacity:.9}
 .door{transform-box:fill-box;transition:none}
 #dl{transform-origin:0 50%;transform:scaleX(calc(1 - var(--door)*.92))}
 #dr{transform-origin:100% 50%;transform:scaleX(calc(1 - var(--door)*.92))}
@@ -161,7 +170,7 @@ textarea{min-height:104px;resize:vertical}
     <g fill="#e6b8be" opacity=".9"><circle cx="44" cy="620" r="5"/><circle cx="352" cy="600" r="5"/></g>
     <g fill="#4d6b45"><ellipse cx="22" cy="640" rx="44" ry="26"/><ellipse cx="370" cy="640" rx="44" ry="26"/><ellipse cx="18" cy="700" rx="40" ry="30"/><ellipse cx="376" cy="710" rx="40" ry="30"/></g>
    </svg>
-   <img class="slot" id="art-house" alt="">
+   <div class="rig" id="rig"><img id="rig-house" alt=""><img class="dimg" id="rig-dl" alt=""><img class="dimg" id="rig-dr" alt=""></div>
   </div>
 
   <div class="layer bism" aria-hidden="true">
@@ -171,7 +180,7 @@ textarea{min-height:104px;resize:vertical}
    <p>Dengan penuh kesyukuran ke hadrat Allah, pintu rumah dan hati kami terbuka untuk anda</p>
   </div>
 
-  <div class="layer garden" aria-hidden="true">
+  <div class="layer garden" id="garden" aria-hidden="true">
    <svg class="g" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" id="svg-couple">
     <defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9efe0"/><stop offset=".6" stop-color="#b9c9a6"/><stop offset="1" stop-color="#7d9768"/></linearGradient></defs>
     <rect width="390" height="844" fill="url(#gs)"/>
@@ -186,12 +195,12 @@ textarea{min-height:104px;resize:vertical}
     <g fill="#6E1A2E"><circle cx="40" cy="800" r="22"/><circle cx="350" cy="790" r="26"/><circle cx="90" cy="824" r="18"/></g>
     <g fill="#e6b8be"><circle cx="64" cy="812" r="16"/><circle cx="320" cy="816" r="16"/></g>
    </svg>
-   <img class="slotc" id="art-couple" alt="">
+   <img class="tree" id="tree" alt=""><img class="slotc" id="art-couple" alt="">
    <div class="verse"><p>“…dan dijadikan-Nya di antara kamu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berfikir.”</p><small>Surah Ar-Rum, ayat 21</small></div>
   </div>
 
   <div class="layer cover" id="cover">
-   <div class="nm">Ruzzidan<br><i>&amp;</i> Husnina</div>
+   <img class="logo" id="logo" alt=""><div class="nm">Ruzzidan<br><i>&amp;</i> Husnina</div>
    <div class="dt">Sabtu, 3 Julai 2027</div>
    <div class="pill"><small>Khas untuk</small><b id="guest">Tetamu Istimewa</b></div>
    <button class="open" id="open">Buka Jemputan</button>
@@ -268,7 +277,7 @@ textarea{min-height:104px;resize:vertical}
   <div class="ar" lang="ar" dir="rtl">بَارَكَ اللَّهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ</div>
   <p class="big">“Semoga Allah memberkatimu, melimpahkan keberkatan ke atasmu, dan menghimpunkan kamu berdua dalam kebaikan.”</p>
   <p class="sub">Riwayat Abu Daud dan at-Tirmizi</p>
-  <div class="script">Ruzzidan &amp; Husnina</div>
+  <img class="logo2" id="logo2" alt=""><div class="script">Ruzzidan &amp; Husnina</div>
   <div class="tag">#RuzzidanHusnina</div>
  </section>
 </main>
@@ -373,6 +382,13 @@ function renderWishes(listEl, wishes, doc = document) {
   });
   listEl.replaceChildren(...items);
 }
+function alphaBounds(data, w, h) {
+  let minX = w, maxX = -1;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    if (data[(y * w + x) * 4 + 3] > 16) { if (x < minX) minX = x; if (x > maxX) maxX = x; }
+  }
+  return maxX < 0 ? null : { minX, maxX, w };
+}
 function guarded(fn) {
   let busy = false;
   return async function (...a) {
@@ -392,14 +408,45 @@ $('#guest').textContent = guestName(location.search);
 $('#maps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('No. 201, Lorong TSR 48, Taman Sri Rembau Fasa 2, 71300 Rembau, Negeri Sembilan');
 $('#waze').href = 'https://waze.com/ul?q=' + encodeURIComponent('No. 201, Lorong TSR 48, Taman Sri Rembau Fasa 2, 71300 Rembau') + '&navigate=yes';
 
-// image slots: use art/house.jpg and art/couple.png if present
-function slot(src, imgSel, svgSel) {
-  const im = new Image();
-  im.onload = () => { const el = $(imgSel); el.src = src; el.style.display = 'block'; $(svgSel).style.display = 'none'; };
-  im.src = src;
+// artwork slots: every file in art/ is optional, missing ones keep the drawn version
+function probe(src) { return new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }); }
+function hinge(im, side) {
+  try {
+    const cw = 200, ch = Math.max(1, Math.round(200 * im.naturalHeight / im.naturalWidth));
+    const c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    const g = c.getContext('2d'); g.drawImage(im, 0, 0, cw, ch);
+    const b = alphaBounds(g.getImageData(0, 0, cw, ch).data, cw, ch);
+    if (!b) return null;
+    return side === 'l' ? b.minX / cw * 100 : (b.maxX + 1) / cw * 100;
+  } catch (e) { return null; }
 }
-slot('art/house.jpg', '#art-house', '#svg-house');
-slot('art/couple.png', '#art-couple', '#couple');
+function show(sel, im) { const el = $(sel); el.src = im.src; el.style.display = 'block'; return el; }
+async function loadArt() {
+  const names = ['house.jpg', 'door-left.png', 'door-right.png', 'couple.png', 'logo.png', 'roses.png', 'petal.png', 'tree.png'];
+  const [house, dl, dr, couple, logo, roses, petal, tree] = await Promise.all(names.map(n => probe('art/' + n)));
+  if (house) {
+    const rig = $('#rig'); rig.style.setProperty('--ar', house.naturalWidth / house.naturalHeight); rig.style.display = 'block';
+    show('#rig-house', house); $('#svg-house').style.display = 'none';
+    if (dl && dr) {
+      const l = show('#rig-dl', dl), r = show('#rig-dr', dr);
+      l.style.transformOrigin = (hinge(dl, 'l') ?? 0) + '% 50%';
+      r.style.transformOrigin = (hinge(dr, 'r') ?? 100) + '% 50%';
+    }
+  }
+  if (couple) { show('#art-couple', couple); $('#couple').style.display = 'none'; $('#garden').classList.add('real'); }
+  if (tree) show('#tree', tree);
+  if (logo) { show('#logo', logo); show('#logo2', logo); }
+  if (roses) {
+    const NS = 'http://www.w3.org/2000/svg';
+    document.querySelectorAll('use[href="#roses"]').forEach(u => {
+      const svg = u.ownerSVGElement; svg.setAttribute('viewBox', '0 0 200 130');
+      const im = document.createElementNS(NS, 'image');
+      im.setAttribute('href', roses.src); im.setAttribute('width', '200'); im.setAttribute('height', '130');
+      u.replaceWith(im);
+    });
+  }
+  return { petal: !!petal };
+}
 
 // scroll engine
 let ticking = false;
@@ -455,15 +502,17 @@ $('#open').onclick = () => {
 document.body.classList.remove('lock');
 
 // petals
-if (!reduced) {
+function buildPetals(useImg) {
+  if (reduced) return;
   const box = $('#petals');
   for (let i = 0; i < 14; i++) {
-    const d = document.createElement('i'); d.className = 'pt';
-    const sz = 9 + Math.random() * 10;
-    d.style.cssText = `left:${Math.random() * 100}%;width:${sz}px;height:${sz * 1.25}px;animation-duration:${9 + Math.random() * 8}s;animation-delay:${-Math.random() * 14}s`;
+    const d = document.createElement('i'); d.className = 'pt' + (useImg ? ' img' : '');
+    const sz = (useImg ? 22 : 9) + Math.random() * (useImg ? 16 : 10);
+    d.style.cssText = `left:${Math.random() * 100}%;width:${sz}px;height:${useImg ? sz : sz * 1.25}px;animation-duration:${9 + Math.random() * 8}s;animation-delay:${-Math.random() * 14}s`;
     box.appendChild(d);
   }
 }
+loadArt().then(r => buildPetals(r.petal)).catch(() => buildPetals(false));
 
 // calendar + countdown
 (function () {

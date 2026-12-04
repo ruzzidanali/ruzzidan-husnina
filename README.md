@@ -5,7 +5,7 @@ Phone-only digital wedding invitation. One file (`index.html`), no build step.
 ## Files
 - `index.html`: the invitation (scroll story, then Tarikh, Lokasi, RSVP, Hadiah, Ucapan)
 - `music.mp3`: background music, starts when the guest taps Buka Jemputan
-- `art/`: optional `house.jpg` and `couple.png` (see `ART-PROMPTS.md`)
+- `art/`: optional artwork, any file can be missing: `house.jpg`, `door-left.png`, `door-right.png`, `couple.png`, `logo.png`, `roses.png`, `petal.png`, `tree.png` (prompts in `ART-PROMPTS-realistic.md`). Doors need the same pixel size as `house.jpg`; their hinges are found automatically.
 - `supabase.sql`: tables and security rules (run once in the Supabase SQL editor)
 - `tests/logic.test.js`: `node tests/logic.test.js`
 - `tests/e2e.py`: mocked browser test (needs Python Playwright)

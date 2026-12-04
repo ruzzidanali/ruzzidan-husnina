@@ -4,7 +4,7 @@ const path = require('path');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const m = html.match(/\/\/ <logic>([\s\S]*?)\/\/ <\/logic>/);
 assert(m, 'logic block not found in index.html');
-const L = new Function(m[1] + '; return {WEDDING_AT, countdownParts, normalizePhone, validateRsvp, validateWish, postRow, getWishes, renderWishes, guarded, layerState, stageProgress, tabForScroll, guestName, monthGrid};')();
+const L = new Function(m[1] + '; return {WEDDING_AT, countdownParts, normalizePhone, validateRsvp, validateWish, postRow, getWishes, renderWishes, guarded, alphaBounds, layerState, stageProgress, tabForScroll, guestName, monthGrid};')();
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log('ok -', name); };
 
 (async () => {
@@ -101,6 +101,12 @@ let n = 0; const t = async (name, fn) => { await fn(); n++; console.log('ok -', 
     let calls = 0; const g = L.guarded(async () => { calls++; await new Promise(r => setTimeout(r, 20)); });
     await Promise.all([g(), g(), g()]); assert.strictEqual(calls, 1);
     await g(); assert.strictEqual(calls, 2);
+  });
+  await t('alphaBounds finds the door leaf edges', () => {
+    const w = 10, h = 2, d = new Uint8ClampedArray(w * h * 4);
+    for (const x of [3, 4, 5]) for (let y = 0; y < h; y++) d[(y * w + x) * 4 + 3] = 255;
+    assert.deepStrictEqual(L.alphaBounds(d, w, h), { minX: 3, maxX: 5, w: 10 });
+    assert.strictEqual(L.alphaBounds(new Uint8ClampedArray(w * h * 4), w, h), null);
   });
   console.log(`\n${n} tests passed`);
 })().catch(e => { console.error('FAIL:', e.message); process.exit(1); });
