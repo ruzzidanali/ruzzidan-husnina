@@ -17,7 +17,7 @@ body.lock{overflow:hidden}
 p{line-height:1.65;font-size:16px}
 /* stage */
 #stage{position:relative;height:700svh}
-.view{position:fixed;left:0;right:0;top:0;height:100svh;z-index:0;overflow:hidden;background:var(--wood);--door:1;--ui:1;--ss:1.9;--sx:0;--blur:0;--oy:52%;--op:1;--os:1;--mA:0;--mB:0;--tb:0;--ta:0;--tt:0;--tyx:0;--pg:0;--fgr:0;--fgl:0;--cpl:0;--cplY:5;--cplS:.92}
+.view{position:fixed;left:0;right:0;top:0;bottom:0;min-height:100svh;z-index:0;overflow:hidden;background:var(--wood);--door:1;--ui:1;--ss:1.9;--sx:0;--blur:0;--oy:52%;--op:1;--os:1;--mA:0;--mB:0;--tb:0;--ta:0;--tt:0;--tyx:0;--pg:0;--fgr:0;--fgl:0;--cpl:0;--cplY:5;--cplS:.92}
 .cam{position:absolute;inset:0;transform:translateX(calc(var(--sx)*1%)) scale(var(--ss));transform-origin:50% var(--oy);filter:blur(calc((var(--blur) + var(--pg)*3)*1px));will-change:transform}
 .sc{position:absolute;inset:0}
 .wash{background:#faf5ee;opacity:calc(var(--pg)*.4);pointer-events:none}
