@@ -476,6 +476,7 @@ async function loadArt() {
     }
   }
   const sceneIm = scene || house;
+  if (scene) $('#view').style.setProperty('--oy', '44%');
   if (sceneIm) { show('#scene-img', sceneIm); $('#svg-garden').style.display = 'none'; }
   if (couple) { show('#art-couple', couple); $('#couple').style.display = 'none'; }
   if (logo) { show('#logo', logo); show('#logo2', logo); show('#logo-t', logo); $('#mono').style.display = 'none'; }
