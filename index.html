@@ -16,40 +16,56 @@ body{background:#dfe5d6;font-family:var(--sans);color:var(--ink);-webkit-text-si
 body.lock{overflow:hidden}
 p{line-height:1.65;font-size:16px}
 /* stage */
-#stage{position:relative;height:420svh}
-.view{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--wood);--zoom:1;--door:0;--house:1;--b:0;--c:0;--ui:1}
+#stage{position:relative;height:700svh}
+.view{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--wood);--door:1;--ui:1;--ss:1.9;--sx:0;--blur:0;--oy:52%;--op:1;--os:1;--mA:0;--mB:0;--tb:0;--ta:0;--tt:0;--fgr:0;--fgl:0;--cpl:0;--cplY:5;--cplS:.92}
+.cam{position:absolute;inset:0;transform:translateX(calc(var(--sx)*1%)) scale(var(--ss));transform-origin:50% var(--oy);filter:blur(calc(var(--blur)*1px));will-change:transform}
+.sc{position:absolute;inset:0}
+.sc svg,.sc .slot{position:absolute;inset:0;width:100%;height:100%}
+.slot{display:none;object-fit:cover}
+.couple-layer{position:absolute;inset:0;opacity:var(--cpl);transform:translateY(calc(var(--cplY)*1%)) scale(var(--cplS));transform-origin:50% 100%}
+.couple-layer svg{position:absolute;inset:0;width:100%;height:100%}
+.slotc{display:none;position:absolute;left:50%;bottom:13%;height:38%;width:auto;transform:translateX(-50%)}
+.opening{opacity:var(--op);transform:scale(var(--os));transform-origin:50% 50%;will-change:transform,opacity}
+.opening>svg{position:absolute;inset:0;width:100%;height:100%}
+.mistA{background:radial-gradient(circle at 50% 40%,rgba(255,250,243,.95),rgba(240,228,214,.82));opacity:var(--mA);pointer-events:none}
+.mistB{background:linear-gradient(transparent 22%,rgba(250,245,238,.78) 55%,rgba(250,245,238,.9));opacity:var(--mB);pointer-events:none}
+.fg{position:absolute;pointer-events:none}
+.fgr{right:-34px;bottom:-26px;width:92%;transform:rotate(180deg);opacity:var(--fgr)}
+.fgl{left:-34px;bottom:-26px;width:70%;transform:scaleY(-1);opacity:var(--fgl)}
+.flies{pointer-events:none;z-index:4}
+.fly{position:absolute;width:30px;height:auto;animation:drift 11s ease-in-out infinite}
+@keyframes drift{0%,100%{transform:translate(0,0) rotate(-8deg)}30%{transform:translate(34px,-26px) rotate(10deg)}60%{transform:translate(-20px,-48px) rotate(-6deg)}}
+.tx{display:flex;flex-direction:column;align-items:center;text-align:center;pointer-events:none}
+.t-bism{justify-content:center;padding:0 30px 90px;opacity:var(--tb)}
+.t-bism .ar{font-family:var(--ar);font-size:34px;line-height:1.7;color:#6b3a33}
+.t-bism p{font-family:var(--serif);font-style:italic;font-size:22px;margin-top:12px;color:#4a2e22}
+.t-bism small{margin-top:10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7a5a50;line-height:1.7}
+.t-ayat{justify-content:flex-end;padding:0 26px calc(120px + env(safe-area-inset-bottom,0px));opacity:var(--ta)}
+.t-ayat p{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.5;color:#3b2a26}
+.t-ayat small{display:block;margin-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7a5a50}
+.t-title{justify-content:flex-start;padding:calc(60px + env(safe-area-inset-top,0px)) 24px 0;opacity:var(--tt);color:#fff;text-shadow:0 2px 14px rgba(40,22,16,.65)}
+.t-title .lt{display:none;width:96px;height:96px;object-fit:contain}
+.t-title .mono{font-family:var(--script);font-size:56px;line-height:1}
+.t-title .mono i{font-style:normal;font-size:30px;padding:0 4px}
+.t-title .ar{font-family:var(--ar);font-size:26px;line-height:1.8;margin-top:8px}
+.t-title .wl{font-size:13px;letter-spacing:.3em;text-transform:uppercase;margin-top:2px}
+.t-title .nm2{font-family:var(--script);font-size:38px;line-height:1.15;margin-top:8px}
+.t-title .nm2 i{font-style:normal;font-size:28px}
+.t-title .dt2{font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin-top:8px}
+.t-title .pl2{font-family:var(--serif);font-style:italic;font-size:19px;margin-top:4px}
+.t-title .ht2{font-family:var(--serif);font-style:italic;font-size:17px;margin-top:4px;opacity:.95}
 .layer{position:absolute;inset:0}
-.scene{transform:scale(var(--zoom));transform-origin:50% 52%;opacity:var(--house);will-change:transform}
-.scene svg,.slot{position:absolute;inset:0;width:100%;height:100%}
-.slot{object-fit:cover;display:none}
 .rig{display:none;position:absolute;left:50%;top:50%;width:max(100%,calc(100svh * var(--ar,.462)));aspect-ratio:var(--ar,.462);transform:translate(-50%,-50%)}
 .rig img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .rig .dimg{display:none;transform:scaleX(calc(1 - var(--door)*.92))}
-.garden.real{background:linear-gradient(#e9efe0,#b9c9a6 62%,#7d9768)}
-.garden.real svg.g{display:none}
-.tree{display:none;position:absolute;left:-12%;bottom:0;height:60%;width:auto;max-width:75%}
 .cover .logo{display:none;width:84px;height:84px;object-fit:contain;margin-bottom:10px}
 .close .logo2{display:none;width:96px;height:96px;object-fit:contain;margin:14px auto 0}
 .roses .sheet .rz{left:-14px;top:-22px;width:150px;transform:none}
 .roses .sheet .rz2{left:auto;top:auto;right:-14px;bottom:-22px;transform:rotate(180deg)}
-.roses .bism .corner2{transform:none;left:-18px;top:-8px;width:210px}
-.roses .bism .corner{transform:rotate(180deg);right:-18px;bottom:-8px;width:240px}
-.pt.img{background-position:center;background-size:contain;background-repeat:no-repeat;border-radius:0;opacity:.9}
 .door{transform-box:fill-box;transition:none}
+.pt.img{background-position:center;background-size:contain;background-repeat:no-repeat;border-radius:0;opacity:.9}
 #dl{transform-origin:0 50%;transform:scaleX(calc(1 - var(--door)*.92))}
 #dr{transform-origin:100% 50%;transform:scaleX(calc(1 - var(--door)*.92))}
-.bism{background:radial-gradient(circle at 50% 30%,#fffaf2,#efe3d2);opacity:var(--b);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 34px 80px;pointer-events:none}
-.bism .ar{font-family:var(--ar);font-size:34px;line-height:1.8;color:var(--wine)}
-.bism p{font-family:var(--serif);font-size:21px;line-height:1.5;color:var(--ink);margin-top:14px}
-.bism small{display:block;margin-top:14px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
-.bism .corner{position:absolute;right:-30px;bottom:-10px;width:300px}
-.bism .corner2{position:absolute;left:-40px;top:-14px;width:190px;transform:rotate(180deg);opacity:.9}
-.garden{opacity:var(--c);pointer-events:none}
-.garden svg.g,.garden .slotc{position:absolute;inset:0;width:100%;height:100%}
-.slotc{object-fit:contain;object-position:50% 100%;display:none;padding-top:26svh}
-.verse{position:absolute;left:18px;right:18px;top:calc(36px + env(safe-area-inset-top,0px));padding:18px 18px 16px;border-radius:22px;background:rgba(250,245,238,.88);backdrop-filter:blur(6px);text-align:center}
-.verse p{font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.5}
-.verse small{display:block;margin-top:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
 .cover{opacity:var(--ui);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 26px calc(34px + env(safe-area-inset-bottom,0px));text-align:center;color:#fff;background:linear-gradient(transparent 38%,rgba(40,22,16,.78));z-index:5}
 .cover.off{pointer-events:none}
 .cover .nm{font-family:var(--script);font-size:52px;line-height:1.1;text-shadow:0 2px 14px rgba(0,0,0,.45)}
@@ -147,7 +163,23 @@ textarea{min-height:104px;resize:vertical}
 
 <div id="stage">
  <div class="view" id="view">
-  <div class="layer scene" aria-hidden="true">
+  <div class="cam" id="cam" aria-hidden="true">
+   <div class="sc"><svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" id="svg-garden">
+    <defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9efe0"/><stop offset=".6" stop-color="#b9c9a6"/><stop offset="1" stop-color="#7d9768"/></linearGradient></defs>
+    <rect width="390" height="844" fill="url(#gs)"/>
+    <g fill="#9bb286" opacity=".8"><ellipse cx="60" cy="300" rx="90" ry="120"/><ellipse cx="340" cy="280" rx="100" ry="130"/></g>
+    <path d="M120 470L195 410L270 470V520H120Z" fill="#5a3a2a"/><path d="M110 472L195 400L280 472" fill="none" stroke="#3a2419" stroke-width="8"/><rect x="170" y="478" width="50" height="42" fill="#3a2419"/>
+    <rect x="0" y="520" width="390" height="324" fill="#7d9768"/>
+    <path d="M150 844L180 520H210L240 844Z" fill="#cdb99a" opacity=".7"/>
+        <g fill="#6E1A2E"><circle cx="40" cy="800" r="22"/><circle cx="350" cy="790" r="26"/><circle cx="90" cy="824" r="18"/></g>
+    <g fill="#e6b8be"><circle cx="64" cy="812" r="16"/><circle cx="320" cy="816" r="16"/></g>
+   </svg><img class="slot" id="scene-img" alt=""></div>
+   <div class="couple-layer" id="couple-layer"><svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMax slice" id="svg-couple"><g id="couple">
+     <g><path d="M138 640q0-30 24-34h14q24 4 24 34l4 150h-70z" fill="#f4efe6"/><circle cx="169" cy="590" r="17" fill="#e3b79a"/><rect x="152" y="570" width="34" height="14" rx="5" fill="#1d1612"/><rect x="146" y="660" width="46" height="60" fill="#d8b46a" opacity=".85"/></g>
+     <g><path d="M208 640q0-32 26-36h10q26 4 26 36l8 150h-78z" fill="#fbf7f0"/><path d="M224 590a22 24 0 0 1 44 0v26h-44z" fill="#fbf7f0"/><circle cx="246" cy="594" r="14" fill="#e3b79a"/><path d="M228 600a18 20 0 0 1 36 0v22h-36z" fill="none"/><path d="M226 585a20 20 0 0 1 40 0v14a20 20 0 0 1-40 0z" fill="#fbf7f0"/><circle cx="246" cy="596" r="12" fill="#e3b79a"/><circle cx="224" cy="676" r="9" fill="#e6b8be"/></g>
+    </g></svg><img class="slotc" id="art-couple" alt=""></div>
+  </div>
+  <div class="layer opening" id="opening" aria-hidden="true">
    <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" id="svg-house">
     <defs>
      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfd9c4"/><stop offset="1" stop-color="#8fa27f"/></linearGradient>
@@ -176,33 +208,28 @@ textarea{min-height:104px;resize:vertical}
    </svg>
    <div class="rig" id="rig"><img id="rig-house" alt=""><img class="dimg" id="rig-dl" alt=""><img class="dimg" id="rig-dr" alt=""></div>
   </div>
-
-  <div class="layer bism" aria-hidden="true">
-   <svg class="corner2"><use href="#roses"/></svg>
-   <svg class="corner" viewBox="0 0 200 130"><use href="#roses"/></svg>
+  <div class="layer mistA" aria-hidden="true"></div>
+  <div class="layer mistB" aria-hidden="true"></div>
+  <div class="layer flies" id="flies" aria-hidden="true"></div>
+  <svg class="fg fgr" viewBox="0 0 200 130" aria-hidden="true"><use href="#roses"/></svg>
+  <svg class="fg fgl" viewBox="0 0 200 130" aria-hidden="true"><use href="#roses"/></svg>
+  <div class="layer tx t-bism" aria-hidden="true">
    <div class="ar" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
-   <p>Dengan penuh kesyukuran ke hadrat Allah, pintu rumah dan hati kami terbuka untuk anda</p>
+   <p>Dengan penuh kesyukuran ke hadrat Ilahi,</p>
+   <small>pintu rumah dan hati kami terbuka untuk anda</small>
   </div>
-
-  <div class="layer garden" id="garden" aria-hidden="true">
-   <svg class="g" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" id="svg-couple">
-    <defs><linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9efe0"/><stop offset=".6" stop-color="#b9c9a6"/><stop offset="1" stop-color="#7d9768"/></linearGradient></defs>
-    <rect width="390" height="844" fill="url(#gs)"/>
-    <g fill="#9bb286" opacity=".8"><ellipse cx="60" cy="300" rx="90" ry="120"/><ellipse cx="340" cy="280" rx="100" ry="130"/></g>
-    <path d="M120 470L195 410L270 470V520H120Z" fill="#5a3a2a"/><path d="M110 472L195 400L280 472" fill="none" stroke="#3a2419" stroke-width="8"/><rect x="170" y="478" width="50" height="42" fill="#3a2419"/>
-    <rect x="0" y="520" width="390" height="324" fill="#7d9768"/>
-    <path d="M150 844L180 520H210L240 844Z" fill="#cdb99a" opacity=".7"/>
-    <g id="couple">
-     <g><path d="M138 640q0-30 24-34h14q24 4 24 34l4 150h-70z" fill="#f4efe6"/><circle cx="169" cy="590" r="17" fill="#e3b79a"/><rect x="152" y="570" width="34" height="14" rx="5" fill="#1d1612"/><rect x="146" y="660" width="46" height="60" fill="#d8b46a" opacity=".85"/></g>
-     <g><path d="M208 640q0-32 26-36h10q26 4 26 36l8 150h-78z" fill="#fbf7f0"/><path d="M224 590a22 24 0 0 1 44 0v26h-44z" fill="#fbf7f0"/><circle cx="246" cy="594" r="14" fill="#e3b79a"/><path d="M228 600a18 20 0 0 1 36 0v22h-36z" fill="none"/><path d="M226 585a20 20 0 0 1 40 0v14a20 20 0 0 1-40 0z" fill="#fbf7f0"/><circle cx="246" cy="596" r="12" fill="#e3b79a"/><circle cx="224" cy="676" r="9" fill="#e6b8be"/></g>
-    </g>
-    <g fill="#6E1A2E"><circle cx="40" cy="800" r="22"/><circle cx="350" cy="790" r="26"/><circle cx="90" cy="824" r="18"/></g>
-    <g fill="#e6b8be"><circle cx="64" cy="812" r="16"/><circle cx="320" cy="816" r="16"/></g>
-   </svg>
-   <img class="tree" id="tree" alt=""><img class="slotc" id="art-couple" alt="">
-   <div class="verse"><p>“…dan dijadikan-Nya di antara kamu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berfikir.”</p><small>Surah Ar-Rum, ayat 21</small></div>
+  <div class="layer tx t-ayat" aria-hidden="true">
+   <div class="box"><p>“…dan dijadikan-Nya di antara kamu rasa kasih dan sayang. Sesungguhnya pada yang demikian itu benar-benar terdapat tanda-tanda bagi kaum yang berfikir.”</p><small>Surah Ar-Rum, ayat 21</small></div>
   </div>
-
+  <div class="layer tx t-title" aria-hidden="true">
+   <img class="lt" id="logo-t" alt=""><div class="mono" id="mono">R<i>&amp;</i>H</div>
+   <div class="ar" lang="ar" dir="rtl">مجلس وليمة العروس</div>
+   <small class="wl">Walimatulurus</small>
+   <div class="nm2">Ruzzidan <i>&amp;</i> Husnina</div>
+   <div class="dt2">Sabtu, 3 Julai 2027</div>
+   <div class="pl2">Rembau, Negeri Sembilan</div>
+   <div class="ht2">#RuzzidaNina</div>
+  </div>
   <div class="layer cover" id="cover">
    <img class="logo" id="logo" alt=""><div class="nm">Ruzzidan<br><i>&amp;</i> Husnina</div>
    <div class="dt">Sabtu, 3 Julai 2027</div>
@@ -282,7 +309,7 @@ textarea{min-height:104px;resize:vertical}
   <p class="big">“Semoga Allah memberkatimu, melimpahkan keberkatan ke atasmu, dan menghimpunkan kamu berdua dalam kebaikan.”</p>
   <p class="sub">Riwayat Abu Daud dan at-Tirmizi</p>
   <img class="logo2" id="logo2" alt=""><div class="script">Ruzzidan &amp; Husnina</div>
-  <div class="tag">#RuzzidanHusnina</div>
+  <div class="tag">#RuzzidaNina</div>
  </section>
 </main>
 
@@ -308,14 +335,24 @@ function countdownParts(now, target) {
   const s = Math.floor(diff / 1000);
   return { days: Math.floor(s / 86400), hours: Math.floor(s % 86400 / 3600), minutes: Math.floor(s % 3600 / 60), seconds: s % 60, passed: false };
 }
-function layerState(p) {
+function seg(p, a, b) { return clamp01((p - a) / (b - a)); }
+function sm(p, a, b) { const t = seg(p, a, b); return t * t * (3 - 2 * t); }
+function sceneState(p) {
+  const S = (a, b) => sm(p, a, b);
+  const open = 1 - S(0.03, 0.14);
+  const ss = Math.max(1, 1.9 - 0.76 * S(0.14, 0.32) - 0.14 * S(0.80, 0.92));
+  const sx = -5 * S(0.34, 0.42) + 5 * S(0.46, 0.52) + 5 * S(0.54, 0.62) - 5 * S(0.66, 0.72);
+  const blur = 4 * S(0.18, 0.26) * (1 - S(0.30, 0.34)) + 3 * S(0.34, 0.38) * (1 - S(0.48, 0.52)) + 3 * S(0.72, 0.76) * (1 - S(0.80, 0.84));
+  const mA = Math.min(1, 0.8 * S(0.18, 0.26) * (1 - S(0.30, 0.34)) + 0.6 * S(0.34, 0.38) * (1 - S(0.48, 0.54)) + 0.5 * S(0.72, 0.76) * (1 - S(0.80, 0.84)));
   return {
-    ui: 1 - clamp01(p / 0.12),
-    door: clamp01((p - 0.05) / 0.2),
-    zoom: 1 + 0.9 * clamp01((p - 0.05) / 0.5),
-    house: 1 - clamp01((p - 0.5) / 0.12),
-    b: clamp01((p - 0.5) / 0.1) * (1 - clamp01((p - 0.78) / 0.08)),
-    c: clamp01((p - 0.82) / 0.12)
+    ui: 1 - S(0, 0.05), open, ss, sx, blur,
+    op: 1 - S(0.16, 0.30), os: 1 + 0.08 * S(0.08, 0.30),
+    mA, mB: 0.85 * S(0.55, 0.60) * (1 - S(0.70, 0.74)),
+    tb: S(0.36, 0.40) * (1 - S(0.48, 0.52)),
+    ta: S(0.58, 0.62) * (1 - S(0.69, 0.72)),
+    tt: S(0.88, 0.94),
+    fgr: Math.max(S(0.34, 0.38) * (1 - S(0.50, 0.54)), S(0.82, 0.90)), fgl: S(0.82, 0.90),
+    cpl: S(0.74, 0.82), cplY: 5 * (1 - S(0.74, 0.86)), cplS: 0.92 + 0.08 * S(0.74, 0.86)
   };
 }
 function stageProgress(y, top, h, vh) { const len = h - vh; return len > 0 ? clamp01((y - top) / len) : 0; }
@@ -427,8 +464,8 @@ function hinge(im, side) {
 }
 function show(sel, im) { const el = $(sel); el.src = im.src; el.style.display = 'block'; return el; }
 async function loadArt() {
-  const names = ['house', 'door-left', 'door-right', 'couple', 'logo', 'roses', 'petal', 'tree'];
-  const [house, dl, dr, couple, logo, roses, petal, tree] = await Promise.all(names.map(n => probe(n)));
+  const names = ['house', 'door-left', 'door-right', 'scene', 'couple', 'logo', 'roses', 'petal', 'butterfly'];
+  const [house, dl, dr, scene, couple, logo, roses, petal, fly] = await Promise.all(names.map(n => probe(n)));
   if (house) {
     const rig = $('#rig'); rig.style.setProperty('--ar', house.naturalWidth / house.naturalHeight); rig.style.display = 'block';
     show('#rig-house', house); $('#svg-house').style.display = 'none';
@@ -438,9 +475,17 @@ async function loadArt() {
       r.style.transformOrigin = (hinge(dr, 'r') ?? 100) + '% 50%';
     }
   }
-  if (couple) { show('#art-couple', couple); $('#couple').style.display = 'none'; $('#garden').classList.add('real'); }
-  if (tree) show('#tree', tree);
-  if (logo) { show('#logo', logo); show('#logo2', logo); }
+  const sceneIm = scene || house;
+  if (sceneIm) { show('#scene-img', sceneIm); $('#svg-garden').style.display = 'none'; }
+  if (couple) { show('#art-couple', couple); $('#couple').style.display = 'none'; }
+  if (logo) { show('#logo', logo); show('#logo2', logo); show('#logo-t', logo); $('#mono').style.display = 'none'; }
+  if (fly) {
+    const box = $('#flies');
+    [[18, 30, 0], [70, 22, -4], [42, 52, -7], [80, 60, -2]].forEach(([x, y, d]) => {
+      const f = document.createElement('img'); f.className = 'fly'; f.src = fly.src; f.alt = '';
+      f.style.cssText = `left:${x}%;top:${y}%;animation-delay:${d}s`; box.appendChild(f);
+    });
+  }
   if (roses) {
     const NS = 'http://www.w3.org/2000/svg';
     document.querySelectorAll('use[href="#roses"]').forEach(u => {
@@ -464,11 +509,13 @@ function update() {
   ticking = false;
   const y = window.scrollY, vh = window.innerHeight;
   const p = stageProgress(y, stage.offsetTop, stage.offsetHeight, vh);
-  const s = layerState(p);
-  view.style.setProperty('--zoom', s.zoom); view.style.setProperty('--door', s.door); view.style.setProperty('--house', s.house);
-  view.style.setProperty('--b', s.b); view.style.setProperty('--c', s.c); view.style.setProperty('--ui', s.ui);
+  const s = sceneState(p), st = view.style;
+  st.setProperty('--door', s.open); st.setProperty('--ui', s.ui); st.setProperty('--ss', s.ss); st.setProperty('--sx', s.sx); st.setProperty('--blur', s.blur);
+  st.setProperty('--op', s.op); st.setProperty('--os', s.os); st.setProperty('--mA', s.mA); st.setProperty('--mB', s.mB);
+  st.setProperty('--tb', s.tb); st.setProperty('--ta', s.ta); st.setProperty('--tt', s.tt); st.setProperty('--fgr', s.fgr); st.setProperty('--fgl', s.fgl);
+  st.setProperty('--cpl', s.cpl); st.setProperty('--cplY', s.cplY); st.setProperty('--cplS', s.cplS);
   cover.classList.toggle('off', s.ui < 0.15);
-  nav.classList.toggle('on', p > 0.08);
+  nav.classList.toggle('on', p > 0.1);
   const secs = SECS.map(id => ({ id, top: document.getElementById(id).offsetTop + $('#main').offsetTop }));
   const cur = tabForScroll(y, secs, vh);
   document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.id === cur));
@@ -507,7 +554,7 @@ mus.classList.add('show');
 $('#open').onclick = () => {
   aud.play().catch(() => {});
   const endY = stage.offsetTop + stage.offsetHeight - window.innerHeight;
-  if (reduced) window.scrollTo(0, endY + 4); else autoScroll(endY, 9000);
+  if (reduced) window.scrollTo(0, endY + 4); else autoScroll(endY, 26000);
 };
 document.body.classList.remove('lock');
 

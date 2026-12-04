@@ -4,7 +4,7 @@ const path = require('path');
 const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
 const m = html.match(/\/\/ <logic>([\s\S]*?)\/\/ <\/logic>/);
 assert(m, 'logic block not found in index.html');
-const L = new Function(m[1] + '; return {WEDDING_AT, countdownParts, normalizePhone, validateRsvp, validateWish, postRow, getWishes, renderWishes, guarded, alphaBounds, layerState, stageProgress, tabForScroll, guestName, monthGrid};')();
+const L = new Function(m[1] + '; return {WEDDING_AT, countdownParts, normalizePhone, validateRsvp, validateWish, postRow, getWishes, renderWishes, guarded, alphaBounds, sceneState, stageProgress, tabForScroll, guestName, monthGrid};')();
 let n = 0; const t = async (name, fn) => { await fn(); n++; console.log('ok -', name); };
 
 (async () => {
@@ -63,12 +63,35 @@ let n = 0; const t = async (name, fn) => { await fn(); n++; console.log('ok -', 
     assert(made.every(e => e.tag !== 'script' && e.innerHTML === null));
     assert(made.some(e => e.textContent === '<script>alert(1)</script>'));
   });
-  await t('layerState at start and end', () => {
-    const a = L.layerState(0), z = L.layerState(1);
-    assert.deepStrictEqual([a.ui, a.door, a.house, a.b, a.c], [1, 0, 1, 0, 0]);
-    assert.deepStrictEqual([z.ui, z.door, z.house, z.b, z.c], [0, 1, 0, 0, 1]);
-    assert.strictEqual(L.layerState(0.65).b, 1);
-    for (const p of [-1, 0.3, 0.9, 2]) { const q = L.layerState(p); assert(Object.values(q).every(v => v >= 0 && v <= 3 && !isNaN(v))); }
+  await t('sceneState: doors start open, camera starts zoomed in', () => {
+    const a = L.sceneState(0);
+    assert.strictEqual(a.open, 1); assert.strictEqual(a.ui, 1); assert.strictEqual(a.ss, 1.9); assert.strictEqual(a.op, 1);
+    assert.deepStrictEqual([a.tb, a.ta, a.tt, a.cpl, a.mA, a.mB, a.fgr], [0, 0, 0, 0, 0, 0, 0]);
+  });
+  await t('sceneState: doors close then camera zooms out', () => {
+    assert.strictEqual(L.sceneState(0.15).open, 0);
+    assert(L.sceneState(0.3).ss < 1.2 && L.sceneState(0.3).op < 0.01);
+  });
+  await t('sceneState: each story beat has a moment where it is fully shown', () => {
+    assert.strictEqual(L.sceneState(0.44).tb, 1);
+    assert.strictEqual(L.sceneState(0.66).ta, 1);
+    assert.strictEqual(L.sceneState(0.86).cpl, 1);
+    assert.strictEqual(L.sceneState(1).tt, 1);
+    assert.strictEqual(L.sceneState(1).ss, 1);
+  });
+  await t('sceneState: pans right, back to centre, left, back to centre', () => {
+    assert.strictEqual(L.sceneState(0.44).sx, -5);
+    assert.strictEqual(L.sceneState(0.53).sx, 0);
+    assert.strictEqual(L.sceneState(0.64).sx, 5);
+    assert.strictEqual(L.sceneState(0.74).sx, 0);
+  });
+  await t('sceneState: every value is finite and within safe limits for any progress', () => {
+    for (let p = -0.5; p <= 1.5; p += 0.01) {
+      const q = L.sceneState(p);
+      for (const [k, v] of Object.entries(q)) assert(Number.isFinite(v), k + ' @' + p);
+      assert(q.ss >= 1 && q.ss <= 1.9 && Math.abs(q.sx) <= 5 && q.blur >= 0 && q.blur <= 7);
+      for (const k of ['ui', 'open', 'op', 'mA', 'mB', 'tb', 'ta', 'tt', 'fgr', 'fgl', 'cpl']) assert(q[k] >= 0 && q[k] <= 1, k + ' @' + p);
+    }
   });
   await t('stageProgress clamps', () => {
     assert.strictEqual(L.stageProgress(0, 0, 3000, 800), 0);
