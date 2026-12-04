@@ -30,7 +30,11 @@ p{line-height:1.65;font-size:16px}
 .tree{display:none;position:absolute;left:-12%;bottom:0;height:60%;width:auto;max-width:75%}
 .cover .logo{display:none;width:84px;height:84px;object-fit:contain;margin-bottom:10px}
 .close .logo2{display:none;width:96px;height:96px;object-fit:contain;margin:14px auto 0}
-.pt.img{background:url(art/petal.png) center/contain no-repeat;border-radius:0;opacity:.9}
+.roses .sheet .rz{left:-14px;top:-22px;width:150px;transform:none}
+.roses .sheet .rz2{left:auto;top:auto;right:-14px;bottom:-22px;transform:rotate(180deg)}
+.roses .bism .corner2{transform:none;left:-18px;top:-8px;width:210px}
+.roses .bism .corner{transform:rotate(180deg);right:-18px;bottom:-8px;width:240px}
+.pt.img{background-position:center;background-size:contain;background-repeat:no-repeat;border-radius:0;opacity:.9}
 .door{transform-box:fill-box;transition:none}
 #dl{transform-origin:0 50%;transform:scaleX(calc(1 - var(--door)*.92))}
 #dr{transform-origin:100% 50%;transform:scaleX(calc(1 - var(--door)*.92))}
@@ -409,7 +413,8 @@ $('#maps').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURI
 $('#waze').href = 'https://waze.com/ul?q=' + encodeURIComponent('No. 201, Lorong TSR 48, Taman Sri Rembau Fasa 2, 71300 Rembau') + '&navigate=yes';
 
 // artwork slots: every file in art/ is optional, missing ones keep the drawn version
-function probe(src) { return new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }); }
+function probe1(src) { return new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }); }
+async function probe(base) { for (const ext of ['webp', 'png', 'jpg']) { const im = await probe1('art/' + base + '.' + ext); if (im) return im; } return null; }
 function hinge(im, side) {
   try {
     const cw = 200, ch = Math.max(1, Math.round(200 * im.naturalHeight / im.naturalWidth));
@@ -422,8 +427,8 @@ function hinge(im, side) {
 }
 function show(sel, im) { const el = $(sel); el.src = im.src; el.style.display = 'block'; return el; }
 async function loadArt() {
-  const names = ['house.jpg', 'door-left.png', 'door-right.png', 'couple.png', 'logo.png', 'roses.png', 'petal.png', 'tree.png'];
-  const [house, dl, dr, couple, logo, roses, petal, tree] = await Promise.all(names.map(n => probe('art/' + n)));
+  const names = ['house', 'door-left', 'door-right', 'couple', 'logo', 'roses', 'petal', 'tree'];
+  const [house, dl, dr, couple, logo, roses, petal, tree] = await Promise.all(names.map(n => probe(n)));
   if (house) {
     const rig = $('#rig'); rig.style.setProperty('--ar', house.naturalWidth / house.naturalHeight); rig.style.display = 'block';
     show('#rig-house', house); $('#svg-house').style.display = 'none';
@@ -439,13 +444,18 @@ async function loadArt() {
   if (roses) {
     const NS = 'http://www.w3.org/2000/svg';
     document.querySelectorAll('use[href="#roses"]').forEach(u => {
-      const svg = u.ownerSVGElement; svg.setAttribute('viewBox', '0 0 200 130');
+      const svg = u.ownerSVGElement; svg.setAttribute('viewBox', '0 0 150 100');
       const im = document.createElementNS(NS, 'image');
-      im.setAttribute('href', roses.src); im.setAttribute('width', '200'); im.setAttribute('height', '130');
+      im.setAttribute('href', roses.src); im.setAttribute('width', '150'); im.setAttribute('height', '100');
       u.replaceWith(im);
     });
+    document.body.classList.add('roses');
+    document.querySelectorAll('.sheet').forEach(sh => {
+      const top = sh.querySelector('svg.rz'); if (!top) return;
+      const c = top.cloneNode(true); c.classList.add('rz2'); sh.appendChild(c);
+    });
   }
-  return { petal: !!petal };
+  return { petal: petal ? petal.src : null };
 }
 
 // scroll engine
@@ -502,17 +512,19 @@ $('#open').onclick = () => {
 document.body.classList.remove('lock');
 
 // petals
-function buildPetals(useImg) {
+function buildPetals(petalSrc) {
+  const useImg = !!petalSrc;
   if (reduced) return;
   const box = $('#petals');
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < (useImg ? 10 : 14); i++) {
     const d = document.createElement('i'); d.className = 'pt' + (useImg ? ' img' : '');
-    const sz = (useImg ? 22 : 9) + Math.random() * (useImg ? 16 : 10);
-    d.style.cssText = `left:${Math.random() * 100}%;width:${sz}px;height:${useImg ? sz : sz * 1.25}px;animation-duration:${9 + Math.random() * 8}s;animation-delay:${-Math.random() * 14}s`;
+    const sz = (useImg ? 13 : 9) + Math.random() * (useImg ? 11 : 10);
+    if (useImg) d.style.backgroundImage = `url(${petalSrc})`;
+    d.style.cssText += `;left:${Math.random() * 100}%;width:${sz}px;height:${useImg ? sz : sz * 1.25}px;animation-duration:${9 + Math.random() * 8}s;animation-delay:${-Math.random() * 14}s`;
     box.appendChild(d);
   }
 }
-loadArt().then(r => buildPetals(r.petal)).catch(() => buildPetals(false));
+loadArt().then(r => buildPetals(r.petal)).catch(() => buildPetals(null));
 
 // calendar + countdown
 (function () {
