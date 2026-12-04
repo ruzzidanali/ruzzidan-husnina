@@ -17,9 +17,10 @@ body.lock{overflow:hidden}
 p{line-height:1.65;font-size:16px}
 /* stage */
 #stage{position:relative;height:700svh}
-.view{position:sticky;top:0;height:100svh;overflow:hidden;background:var(--wood);--door:1;--ui:1;--ss:1.9;--sx:0;--blur:0;--oy:52%;--op:1;--os:1;--mA:0;--mB:0;--tb:0;--ta:0;--tt:0;--ty:100;--fgr:0;--fgl:0;--cpl:0;--cplY:5;--cplS:.92}
-.cam{position:absolute;inset:0;transform:translateX(calc(var(--sx)*1%)) scale(var(--ss));transform-origin:50% var(--oy);filter:blur(calc(var(--blur)*1px));will-change:transform}
+.view{position:fixed;left:0;right:0;top:0;height:100svh;z-index:0;overflow:hidden;background:var(--wood);--door:1;--ui:1;--ss:1.9;--sx:0;--blur:0;--oy:52%;--op:1;--os:1;--mA:0;--mB:0;--tb:0;--ta:0;--tt:0;--tyx:0;--pg:0;--fgr:0;--fgl:0;--cpl:0;--cplY:5;--cplS:.92}
+.cam{position:absolute;inset:0;transform:translateX(calc(var(--sx)*1%)) scale(var(--ss));transform-origin:50% var(--oy);filter:blur(calc((var(--blur) + var(--pg)*3)*1px));will-change:transform}
 .sc{position:absolute;inset:0}
+.wash{background:#faf5ee;opacity:calc(var(--pg)*.4);pointer-events:none}
 .sc svg,.sc .slot{position:absolute;inset:0;width:100%;height:100%}
 .slot{display:none;object-fit:cover}
 .couple-layer{position:absolute;inset:0;opacity:var(--cpl);transform:translateY(calc(var(--cplY)*1%)) scale(var(--cplS));transform-origin:50% 100%}
@@ -43,7 +44,7 @@ p{line-height:1.65;font-size:16px}
 .t-ayat{justify-content:flex-end;padding:0 26px calc(120px + env(safe-area-inset-bottom,0px));opacity:var(--ta)}
 .t-ayat p{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.5;color:#3b2a26}
 .t-ayat small{display:block;margin-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7a5a50}
-.t-title{transform:translateY(calc(var(--ty) * 1svh));will-change:transform;justify-content:flex-start;padding:calc(46px + env(safe-area-inset-top,0px)) 24px 0;opacity:var(--tt);color:#fff;text-shadow:0 2px 14px rgba(40,22,16,.65)}
+.t-title{transform:translateY(calc(var(--tyx) * 1px));will-change:transform;justify-content:flex-start;padding:calc(46px + env(safe-area-inset-top,0px)) 24px 0;opacity:var(--tt);color:#fff;text-shadow:0 2px 14px rgba(40,22,16,.65)}
 .t-title .lt{display:none;width:96px;height:96px;object-fit:contain}
 .t-title .mono{font-family:var(--script);font-size:56px;line-height:1}
 .t-title .mono i{font-style:normal;font-size:30px;padding:0 4px}
@@ -85,7 +86,7 @@ p{line-height:1.65;font-size:16px}
 .open{margin-top:14px;width:100%;max-width:260px;padding:15px;border:1px solid rgba(255,255,255,.5);border-radius:30px;background:var(--wine);color:#fff;font:500 14px var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
 .hint{font-size:13px;margin-top:10px;opacity:.85}
 /* cards */
-main{position:relative;padding:34px 0 150px;background:linear-gradient(#dfe5d6,#e9e2d3)}
+main{z-index:2;position:relative;padding:34px 0 150px;background:transparent}
 .sheet{position:relative;margin:78px 14px 0;padding:74px 22px 32px;border-radius:28px;background:var(--paper);border:1px solid #cdb79c;box-shadow:0 0 0 5px var(--paper2),0 0 0 6px #cdb79c;text-align:center}
 .sheet:first-child{margin-top:70px}
 .sheet .rz{position:absolute;left:50%;top:-58px;width:190px;transform:translateX(-50%)}
@@ -187,6 +188,7 @@ textarea{min-height:104px;resize:vertical}
      <g><path d="M208 640q0-32 26-36h10q26 4 26 36l8 150h-78z" fill="#fbf7f0"/><path d="M224 590a22 24 0 0 1 44 0v26h-44z" fill="#fbf7f0"/><circle cx="246" cy="594" r="14" fill="#e3b79a"/><path d="M228 600a18 20 0 0 1 36 0v22h-36z" fill="none"/><path d="M226 585a20 20 0 0 1 40 0v14a20 20 0 0 1-40 0z" fill="#fbf7f0"/><circle cx="246" cy="596" r="12" fill="#e3b79a"/><circle cx="224" cy="676" r="9" fill="#e6b8be"/></g>
     </g></svg><img class="slotc" id="art-couple" alt=""></div>
   </div>
+  <div class="layer wash" aria-hidden="true"></div>
   <div class="layer opening" id="opening" aria-hidden="true">
    <svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" id="svg-house">
     <defs>
@@ -358,7 +360,7 @@ function sceneState(p) {
     mA, mB: 0.85 * S(0.55, 0.60) * (1 - S(0.68, 0.72)),
     tb: S(0.36, 0.40) * (1 - S(0.48, 0.52)),
     ta: S(0.58, 0.62) * (1 - S(0.69, 0.72)),
-    tt: S(0.79, 0.80), ty: 100 * (1 - seg(p, 0.80, 0.965)),
+    tt: S(0.84, 0.90),
     fgr: Math.max(S(0.34, 0.38) * (1 - S(0.50, 0.54)), S(0.74, 0.80)), fgl: S(0.74, 0.80),
     cpl: S(0.72, 0.78), cplY: 5 * (1 - S(0.72, 0.80)), cplS: 0.92 + 0.08 * S(0.72, 0.80)
   };
@@ -523,6 +525,8 @@ function update() {
   st.setProperty('--op', s.op); st.setProperty('--os', s.os); st.setProperty('--mA', s.mA); st.setProperty('--mB', s.mB);
   st.setProperty('--tb', s.tb); st.setProperty('--ta', s.ta); st.setProperty('--tt', s.tt); st.setProperty('--ty', s.ty); st.setProperty('--fgr', s.fgr); st.setProperty('--fgl', s.fgl);
   st.setProperty('--cpl', s.cpl); st.setProperty('--cplY', s.cplY); st.setProperty('--cplS', s.cplS);
+  const endY = stage.offsetTop + stage.offsetHeight - vh, after = Math.max(0, y - endY);
+  st.setProperty('--tyx', -after); st.setProperty('--pg', clamp01(after / (vh * 0.9)));
   cover.classList.toggle('off', s.ui < 0.15);
   nav.classList.toggle('on', p > 0.1);
   const secs = SECS.map(id => ({ id, top: document.getElementById(id).offsetTop + $('#main').offsetTop }));

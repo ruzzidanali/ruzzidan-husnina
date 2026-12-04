@@ -85,15 +85,11 @@ let n = 0; const t = async (name, fn) => { await fn(); n++; console.log('ok -', 
     assert.strictEqual(L.sceneState(0.64).sx, 5);
     assert.strictEqual(L.sceneState(0.74).sx, 0);
   });
-  await t('sceneState: title block rises with the scroll while the scene and couple stay still', () => {
-    assert.strictEqual(L.sceneState(0.7).ty, 100);
-    assert.strictEqual(L.sceneState(1).ty, 0);
-    const c = L.sceneState(0.8), d = L.sceneState(0.965);
-    assert.strictEqual(c.cpl, 1); assert.strictEqual(c.ss, 1); assert.strictEqual(d.ss, 1); assert.strictEqual(d.cpl, 1);
-    let prev = 100;
-    for (let p = 0.78; p <= 1; p += 0.005) { const y = L.sceneState(p).ty; assert(y <= prev + 1e-9); prev = y; }
-    const k = (L.sceneState(0.9).ty - L.sceneState(0.88).ty) / 0.02;
-    assert(Math.abs(k + 100 / 0.165) < 1e-6, 'linear, about one screen of travel per 0.165 of progress');
+  await t('sceneState: couple arrives and the scene settles before the title fades in, then it all holds', () => {
+    const a = L.sceneState(0.83), b = L.sceneState(0.9), c = L.sceneState(1);
+    assert.strictEqual(a.tt, 0); assert.strictEqual(a.cpl, 1); assert.strictEqual(a.ss, 1);
+    assert.strictEqual(b.tt, 1);
+    assert.deepStrictEqual([c.tt, c.cpl, c.ss, c.fgr, c.fgl], [1, 1, 1, 1, 1]);
   });
   await t('sceneState: every value is finite and within safe limits for any progress', () => {
     for (let p = -0.5; p <= 1.5; p += 0.01) {
